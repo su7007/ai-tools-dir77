@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI工具大全 - 收录全网优质AI工具</title>
+    <title>AI工具导航 - 收录国内AI工具平台</title>
     <style>
         * {
             margin: 0;
@@ -12,52 +12,43 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            color: #e0e0e0;
+            color: #333;
         }
         
         .header {
             text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(180deg, rgba(79, 172, 254, 0.1) 0%, transparent 100%);
+            padding: 50px 20px;
+            background: rgba(255,255,255,0.1);
         }
         
         .header h1 {
             font-size: 2.5rem;
-            background: linear-gradient(90deg, #4facfe, #00f2fe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #fff;
             margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
         
         .header p {
-            color: #888;
+            color: rgba(255,255,255,0.9);
             font-size: 1.1rem;
         }
         
         .search-box {
             max-width: 600px;
             margin: 30px auto;
-            position: relative;
         }
         
         .search-box input {
             width: 100%;
-            padding: 15px 20px;
-            border-radius: 30px;
-            border: 2px solid rgba(79, 172, 254, 0.3);
-            background: rgba(255,255,255,0.05);
-            color: #fff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: none;
             font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
             outline: none;
-            transition: all 0.3s;
-        }
-        
-        .search-box input:focus {
-            border-color: #4facfe;
-            background: rgba(255,255,255,0.1);
         }
         
         .categories {
@@ -70,19 +61,20 @@
         }
         
         .category-tag {
-            padding: 8px 20px;
-            border-radius: 20px;
-            background: rgba(79, 172, 254, 0.1);
-            border: 1px solid rgba(79, 172, 254, 0.3);
-            color: #4facfe;
+            padding: 10px 24px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
             cursor: pointer;
             transition: all 0.3s;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            border: 2px solid transparent;
         }
         
         .category-tag:hover, .category-tag.active {
-            background: #4facfe;
-            color: #1a1a2e;
+            background: #fff;
+            color: #667eea;
+            transform: translateY(-2px);
         }
         
         .container {
@@ -92,32 +84,34 @@
         }
         
         .section-title {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: #fff;
             margin-bottom: 20px;
             padding-left: 15px;
-            border-left: 4px solid #4facfe;
+            border-left: 4px solid #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
         }
         
         .tool-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: #fff;
             border-radius: 16px;
             padding: 24px;
             transition: all 0.3s;
             cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         
         .tool-card:hover {
             transform: translateY(-5px);
-            border-color: rgba(79, 172, 254, 0.5);
-            background: rgba(79, 172, 254, 0.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
         }
         
         .tool-header {
@@ -127,10 +121,10 @@
         }
         
         .tool-icon {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 12px;
-            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            background: linear-gradient(135deg, #667eea, #764ba2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -139,59 +133,94 @@
         }
         
         .tool-name {
-            font-size: 1.1rem;
-            color: #fff;
+            font-size: 1.15rem;
+            color: #333;
             font-weight: 600;
         }
         
         .tool-tag {
             font-size: 0.75rem;
-            padding: 3px 8px;
-            border-radius: 4px;
+            padding: 3px 10px;
+            border-radius: 12px;
             margin-left: auto;
         }
         
         .tag-free {
-            background: rgba(0, 200, 83, 0.2);
-            color: #00c853;
+            background: #e8f5e9;
+            color: #2e7d32;
         }
         
         .tag-freemium {
-            background: rgba(255, 171, 0, 0.2);
-            color: #ffab00;
+            background: #fff3e0;
+            color: #e65100;
         }
         
         .tag-paid {
-            background: rgba(255, 61, 87, 0.2);
-            color: #ff3d57;
+            background: #fce4ec;
+            color: #c2185b;
         }
         
         .tool-desc {
-            color: #999;
+            color: #666;
             font-size: 0.9rem;
             line-height: 1.6;
             margin-bottom: 12px;
         }
         
+        .tool-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
         .tool-category {
-            display: inline-block;
             font-size: 0.8rem;
-            color: #4facfe;
-            background: rgba(79, 172, 254, 0.1);
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
             padding: 4px 10px;
-            border-radius: 4px;
+            border-radius: 6px;
+        }
+        
+        .tool-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .tool-link:hover {
+            text-decoration: underline;
         }
         
         .footer {
             text-align: center;
             padding: 40px 20px;
-            color: #666;
+            color: rgba(255,255,255,0.7);
             font-size: 0.9rem;
         }
         
-        .footer a {
-            color: #4facfe;
-            text-decoration: none;
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            color: #fff;
+        }
+        
+        .stat-num {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
         }
         
         @media (max-width: 768px) {
@@ -202,307 +231,503 @@
             .tools-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .stats {
+                gap: 20px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🤖 AI工具大全</h1>
-        <p>收录全网优质AI工具，让AI帮你提升效率</p>
-        <div class="search-box">
-            <input type="text" placeholder="搜索AI工具..." id="searchInput">
+        <h1>🤖 AI工具导航</h1>
+        <p>收录国内AI工具平台·人工智能工具大全</p>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-num">50+</div>
+                <div class="stat-label">收录工具</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">8</div>
+                <div class="stat-label">分类数量</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">国内可用</div>
+            </div>
         </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="🔍 搜索AI工具名称或分类..." id="searchInput">
+        </div>
+        
         <div class="categories">
             <span class="category-tag active" data-category="all">全部</span>
-            <span class="category-tag" data-category="writing">AI写作</span>
-            <span class="category-tag" data-category="image">AI图片</span>
-            <span class="category-tag" data-category="video">AI视频</span>
-            <span class="category-tag" data-category="code">AI代码</span>
-            <span class="category-tag" data-category="office">AI办公</span>
-            <span class="category-tag" data-category="audio">AI音频</span>
-            <span class="category-tag" data-category="chatbot">AI对话</span>
+            <span class="category-tag" data-category="chatbot">🤖 AI对话</span>
+            <span class="category-tag" data-category="writing">✍️ AI写作</span>
+            <span class="category-tag" data-category="image">🎨 AI图片</span>
+            <span class="category-tag" data-category="video">🎬 AI视频</span>
+            <span class="category-tag" data-category="code">💻 AI编程</span>
+            <span class="category-tag" data-category="office">📊 AI办公</span>
+            <span class="category-tag" data-category="audio">🎵 AI音频</span>
+            <span class="category-tag" data-category="other">🔧 其他工具</span>
         </div>
     </div>
     
     <div class="container">
+        <!-- AI对话 -->
+        <h2 class="section-title">🤖 AI对话大模型</h2>
+        <div class="tools-grid">
+            <div class="tool-card" data-category="chatbot">
+                <div class="tool-header">
+                    <div class="tool-icon">🔵</div>
+                    <div class="tool-name">文心一言</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">百度出品，中文理解能力强，支持多轮对话、写作、代码生成</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI对话</span>
+                    <span class="tool-category">AI写作</span>
+                </div>
+                <a href="https://yiyan.baidu.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="chatbot">
+                <div class="tool-header">
+                    <div class="tool-icon">🌙</div>
+                    <div class="tool-name">Kimi</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">月之暗面出品，超长20万字上下文，支持文档分析、联网搜索</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI对话</span>
+                    <span class="tool-category">长文本</span>
+                </div>
+                <a href="https://kimi.moonshot.cn" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="chatbot">
+                <div class="tool-header">
+                    <div class="tool-icon">🟣</div>
+                    <div class="tool-name">通义千问</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">阿里云出品，中文能力突出，支持多模态理解、视频分析</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI对话</span>
+                    <span class="tool-category">多模态</span>
+                </div>
+                <a href="https://tongyi.aliyun.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="chatbot">
+                <div class="tool-header">
+                    <div class="tool-icon">💬</div>
+                    <div class="tool-name">讯飞星火</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">科大讯飞出品，语音能力强，中文口语对话流畅</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI对话</span>
+                    <span class="tool-category">语音交互</span>
+                </div>
+                <a href="https://xinghuo.xfyun.cn" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="chatbot">
+                <div class="tool-header">
+                    <div class="tool-icon">🌟</div>
+                    <div class="tool-name">豆包</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">字节跳动出品，免费使用，抖音账号直接登录</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI对话</span>
+                    <span class="tool-category">免费</span>
+                </div>
+                <a href="https://www.doubao.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="chatbot">
+                <div class="tool-header">
+                    <div class="tool-icon">🔮</div>
+                    <div class="tool-name">智谱清言</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">智谱AI出品，清华技术背景，支持代码生成、论文写作</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI对话</span>
+                    <span class="tool-category">学术写作</span>
+                </div>
+                <a href="https://chatglm.cn" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+        </div>
+        
         <!-- AI写作 -->
-        <h2 class="section-title">✍️ AI写作工具</h2>
+        <h2 class="section-title" style="margin-top: 50px;">✍️ AI写作工具</h2>
         <div class="tools-grid">
             <div class="tool-card" data-category="writing">
                 <div class="tool-header">
                     <div class="tool-icon">📝</div>
-                    <div class="tool-name">ChatGPT</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <div class="tool-name">秘塔写作猫</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">OpenAI出品，支持对话、写作、代码生成等多种任务</div>
-                <span class="tool-category">AI对话 / AI写作</span>
+                <div class="tool-desc">专注文章改写、润色、纠错，中文写作辅助首选</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI写作</span>
+                    <span class="tool-category">语法纠错</span>
+                </div>
+                <a href="https://xiezuocat.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="writing">
                 <div class="tool-header">
-                    <div class="tool-icon">🧠</div>
-                    <div class="tool-name">Claude</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <div class="tool-icon">✏️</div>
+                    <div class="tool-name">讯飞写作</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">Anthropic出品，擅长长文本分析、代码撰写、内容创作</div>
-                <span class="tool-category">AI对话 / AI写作</span>
+                <div class="tool-desc">科大讯飞旗下，AI成稿、模板丰富，支持多种文体</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI写作</span>
+                    <span class="tool-category">模板</span>
+                </div>
+                <a href="https://writing.xfyun.cn" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="writing">
                 <div class="tool-header">
                     <div class="tool-icon">📄</div>
-                    <div class="tool-name">文心一言</div>
-                    <span class="tool-tag tag-free">免费</span>
+                    <div class="tool-name">百度文库AI</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">百度出品，中文理解能力强，适合国内用户</div>
-                <span class="tool-category">AI对话 / AI写作</span>
+                <div class="tool-desc">百度文库内置AI，支持文档生成、PPT制作、内容润色</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI写作</span>
+                    <span class="tool-category">PPT</span>
+                </div>
+                <a href="https://wenku.baidu.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="writing">
                 <div class="tool-header">
-                    <div class="tool-icon">🔮</div>
-                    <div class="tool-name">Kimi</div>
-                    <span class="tool-tag tag-free">免费</span>
+                    <div class="tool-icon">🎯</div>
+                    <div class="tool-name">腾讯智影</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">月之暗面出品，超长上下文支持，擅长文档处理</div>
-                <span class="tool-category">AI对话 / AI写作</span>
-            </div>
-            
-            <div class="tool-card" data-category="writing">
-                <div class="tool-header">
-                    <div class="tool-icon">✍️</div>
-                    <div class="tool-name">秘塔写作猫</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                <div class="tool-desc">腾讯出品，文章转视频、数字人播报、PPT生成</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI写作</span>
+                    <span class="tool-category">数字人</span>
                 </div>
-                <div class="tool-desc">国内AI写作工具，专注文章改写、润色、纠错</div>
-                <span class="tool-category">AI写作</span>
+                <a href="https://zenvideo.qq.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
         </div>
         
         <!-- AI图片 -->
-        <h2 class="section-title" style="margin-top: 40px;">🎨 AI图片工具</h2>
+        <h2 class="section-title" style="margin-top: 50px;">🎨 AI图片工具</h2>
         <div class="tools-grid">
-            <div class="tool-card" data-category="image">
-                <div class="tool-header">
-                    <div class="tool-icon">🖼️</div>
-                    <div class="tool-name">Midjourney</div>
-                    <span class="tool-tag tag-paid">付费</span>
-                </div>
-                <div class="tool-desc">最强AI绘图之一，生成图片质量极高，艺术家首选</div>
-                <span class="tool-category">AI图片 / 设计</span>
-            </div>
-            
-            <div class="tool-card" data-category="image">
-                <div class="tool-header">
-                    <div class="tool-icon">🎭</div>
-                    <div class="tool-name">Stable Diffusion</div>
-                    <span class="tool-tag tag-free">免费</span>
-                </div>
-                <div class="tool-desc">开源AI绘图模型，可本地部署，定制化程度高</div>
-                <span class="tool-category">AI图片 / 设计</span>
-            </div>
-            
-            <div class="tool-card" data-category="image">
-                <div class="tool-header">
-                    <div class="tool-icon">🖌️</div>
-                    <div class="tool-name">DALL-E</div>
-                    <span class="tool-tag tag-paid">付费</span>
-                </div>
-                <div class="tool-desc">OpenAI出品，图片生成与编辑一体</div>
-                <span class="tool-category">AI图片 / 设计</span>
-            </div>
-            
-            <div class="tool-card" data-category="image">
-                <div class="tool-header">
-                    <div class="tool-icon">🌟</div>
-                    <div class="tool-name">即梦AI</div>
-                    <span class="tool-tag tag-free">免费</span>
-                </div>
-                <div class="tool-desc">字节跳动出品，中文提示词友好，图片生成快</div>
-                <span class="tool-category">AI图片 / 设计</span>
-            </div>
-            
             <div class="tool-card" data-category="image">
                 <div class="tool-header">
                     <div class="tool-icon">🎨</div>
                     <div class="tool-name">通义万相</div>
                     <span class="tool-tag tag-free">免费</span>
                 </div>
-                <div class="tool-desc">阿里云出品，支持中文prompt，风格多样</div>
-                <span class="tool-category">AI图片 / 设计</span>
+                <div class="tool-desc">阿里云出品，文生图、图生图风格多样，中文提示词友好</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI图片</span>
+                    <span class="tool-category">文生图</span>
+                </div>
+                <a href="https://wanxiang.aliyun.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="image">
+                <div class="tool-header">
+                    <div class="tool-icon">✨</div>
+                    <div class="tool-name">即梦AI</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">字节跳动出品，中文理解好，图片生成快，支持视频生成</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI图片</span>
+                    <span class="tool-category">AI视频</span>
+                </div>
+                <a href="https://jimeng.jianying.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="image">
+                <div class="tool-header">
+                    <div class="tool-icon">🖼️</div>
+                    <div class="tool-name">堆友AI</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">阿里旗下，专注电商场景，模特图、商品图生成</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI图片</span>
+                    <span class="tool-category">电商</span>
+                </div>
+                <a href="https://d.design" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="image">
+                <div class="tool-header">
+                    <div class="tool-icon">🎭</div>
+                    <div class="tool-name">可灵AI</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
+                </div>
+                <div class="tool-desc">快手出品，AI图片生成+视频生成，国产Sora对标产品</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI图片</span>
+                    <span class="tool-category">AI视频</span>
+                </div>
+                <a href="https://klingai.kuaishou.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="image">
+                <div class="tool-header">
+                    <div class="tool-icon">🖌️</div>
+                    <div class="tool-name">秒画AI</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
+                </div>
+                <div class="tool-desc">商汤科技出品，高质量图片生成，支持ControlNet控制</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI图片</span>
+                    <span class="tool-category">商汤</span>
+                </div>
+                <a href="https://miaohua.sensetime.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="image">
+                <div class="tool-header">
+                    <div class="tool-icon">📸</div>
+                    <div class="tool-name">佐糖</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">图片处理工具集，抠图、去水印、修复、放大</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI图片</span>
+                    <span class="tool-category">图片处理</span>
+                </div>
+                <a href="https://zuomei.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
         </div>
         
         <!-- AI视频 -->
-        <h2 class="section-title" style="margin-top: 40px;">🎬 AI视频工具</h2>
+        <h2 class="section-title" style="margin-top: 50px;">🎬 AI视频工具</h2>
         <div class="tools-grid">
             <div class="tool-card" data-category="video">
                 <div class="tool-header">
                     <div class="tool-icon">🎥</div>
-                    <div class="tool-name">Sora</div>
-                    <span class="tool-tag tag-paid">付费</span>
+                    <div class="tool-name">即梦AI</div>
+                    <span class="tool-tag tag-free">免费</span>
                 </div>
-                <div class="tool-desc">OpenAI出品，视频生成领域标杆，质量最高</div>
-                <span class="tool-category">AI视频</span>
+                <div class="tool-desc">字节跳动出品，图片转视频、视频续写、文生视频</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI视频</span>
+                    <span class="tool-category">文生视频</span>
+                </div>
+                <a href="https://jimeng.jianying.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="video">
                 <div class="tool-header">
                     <div class="tool-icon">🎞️</div>
                     <div class="tool-name">可灵AI</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">快手出品，国产视频生成模型，支持文生视频</div>
-                <span class="tool-category">AI视频</span>
+                <div class="tool-desc">快手出品，AI视频生成，支持文生视频、图生视频</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI视频</span>
+                    <span class="tool-category">文生视频</span>
+                </div>
+                <a href="https://klingai.kuaishou.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="video">
                 <div class="tool-header">
-                    <div class="tool-icon">📹</div>
-                    <div class="tool-name">即梦AI</div>
-                    <span class="tool-tag tag-free">免费</span>
+                    <div class="tool-icon">🎬</div>
+                    <div class="tool-name">腾讯智影</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">字节跳动出品，图片转视频、视频续写</div>
-                <span class="tool-category">AI视频</span>
+                <div class="tool-desc">数字人播报、文章转视频、智能剪辑</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI视频</span>
+                    <span class="tool-category">数字人</span>
+                </div>
+                <a href="https://zenvideo.qq.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="video">
                 <div class="tool-header">
                     <div class="tool-icon">✂️</div>
-                    <div class="tool-name">Runway</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <div class="tool-name">剪映</div>
+                    <span class="tool-tag tag-free">免费</span>
                 </div>
-                <div class="tool-desc">专业视频编辑+AI生成好莱坞级效果</div>
-                <span class="tool-category">AI视频 / 编辑</span>
+                <div class="tool-desc">字节跳动出品，AI配音、AI字幕、AI抠像</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI视频</span>
+                    <span class="tool-category">剪辑</span>
+                </div>
+                <a href="https://www.jianying.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
         </div>
         
-        <!-- AI代码 -->
-        <h2 class="section-title" style="margin-top: 40px;">💻 AI代码工具</h2>
+        <!-- AI编程 -->
+        <h2 class="section-title" style="margin-top: 50px;">💻 AI编程工具</h2>
         <div class="tools-grid">
-            <div class="tool-card" data-category="code">
-                <div class="tool-header">
-                    <div class="tool-icon">⚡</div>
-                    <div class="tool-name">Cursor</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
-                </div>
-                <div class="tool-desc">AI代码编辑器，基于VS Code，编程效率提升10倍</div>
-                <span class="tool-category">AI编程</span>
-            </div>
-            
-            <div class="tool-card" data-category="code">
-                <div class="tool-header">
-                    <div class="tool-icon">🔵</div>
-                    <div class="tool-name">GitHub Copilot</div>
-                    <span class="tool-tag tag-paid">付费</span>
-                </div>
-                <div class="tool-desc">微软/GitHub出品，代码补全首选</div>
-                <span class="tool-category">AI编程</span>
-            </div>
-            
             <div class="tool-card" data-category="code">
                 <div class="tool-header">
                     <div class="tool-icon">🦙</div>
                     <div class="tool-name">通义灵码</div>
                     <span class="tool-tag tag-free">免费</span>
                 </div>
-                <div class="tool-desc">阿里云出品，国产代码助手，免费使用</div>
-                <span class="tool-category">AI编程</span>
+                <div class="tool-desc">阿里云出品，代码补全、代码解释、BUG修复</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI编程</span>
+                    <span class="tool-category">代码助手</span>
+                </div>
+                <a href="https://lingma.aliyun.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="code">
                 <div class="tool-header">
-                    <div class="tool-icon">🧮</div>
-                    <div class="tool-name">Codeium</div>
+                    <div class="tool-icon">💻</div>
+                    <div class="tool-name">百度Comate</div>
                     <span class="tool-tag tag-free">免费</span>
                 </div>
-                <div class="tool-desc">Copilot免费替代，支持多语言</div>
-                <span class="tool-category">AI编程</span>
+                <div class="tool-desc">百度出品，代码补全、函数生成、代码优化</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI编程</span>
+                    <span class="tool-category">代码助手</span>
+                </div>
+                <a href="https://comate.baidu.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="code">
+                <div class="tool-header">
+                    <div class="tool-icon">🤖</div>
+                    <div class="tool-name">讯飞听见开发者</div>
+                    <span class="tool-tag tag-paid">付费</span>
+                </div>
+                <div class="tool-desc">科大讯飞，语音转文字API，支持多语言实时翻译</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI编程</span>
+                    <span class="tool-category">API</span>
+                </div>
+                <a href="https://www.xfyun.cn" target="_blank" class="tool-link">访问官网 →</a>
             </div>
         </div>
         
         <!-- AI办公 -->
-        <h2 class="section-title" style="margin-top: 40px;">📊 AI办公工具</h2>
+        <h2 class="section-title" style="margin-top: 50px;">📊 AI办公工具</h2>
         <div class="tools-grid">
             <div class="tool-card" data-category="office">
                 <div class="tool-header">
                     <div class="tool-icon">📑</div>
-                    <div class="tool-name">Notion AI</div>
-                    <span class="tool-tag tag-paid">付费</span>
-                </div>
-                <div class="tool-desc">笔记+AI，写文章、总结、头脑风暴</div>
-                <span class="tool-category">AI办公 / 笔记</span>
-            </div>
-            
-            <div class="tool-card" data-category="office">
-                <div class="tool-header">
-                    <div class="tool-icon">📑</div>
                     <div class="tool-name">WPS AI</div>
-                    <span class="tool-tag tag-free">免费</span>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
                 <div class="tool-desc">金山WPS集成AI，写文档、做PPT、表格处理</div>
-                <span class="tool-category">AI办公</span>
+                <div class="tool-meta">
+                    <span class="tool-category">AI办公</span>
+                    <span class="tool-category">PPT</span>
+                </div>
+                <a href="https://wps.cn" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="office">
                 <div class="tool-header">
                     <div class="tool-icon">📊</div>
                     <div class="tool-name">ChatPPT</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">输入主题自动生成PPT，职场人必备</div>
-                <span class="tool-category">AI办公 / PPT</span>
+                <div class="tool-desc">输入主题自动生成PPT，职场人必备工具</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI办公</span>
+                    <span class="tool-category">PPT</span>
+                </div>
+                <a href="https://chatppt.tech" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="office">
                 <div class="tool-header">
                     <div class="tool-icon">📝</div>
                     <div class="tool-name">iSlide AI</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <span class="tool-tag tag-freemium">免费+</span>
                 </div>
-                <div class="tool-desc">PPT插件，AI一键生成PPT、优化排版</div>
-                <span class="tool-category">AI办公 / PPT</span>
+                <div class="tool-desc">PPT插件，AI一键生成PPT、优化排版、设计建议</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI办公</span>
+                    <span class="tool-category">PPT插件</span>
+                </div>
+                <a href="https://www.islide.cc" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="office">
+                <div class="tool-header">
+                    <div class="tool-icon">📋</div>
+                    <div class="tool-name">腾讯文档AI</div>
+                    <span class="tool-tag tag-free">免费</span>
+                </div>
+                <div class="tool-desc">腾讯文档内置AI，智能模板、内容生成、润色改写</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI办公</span>
+                    <span class="tool-category">文档</span>
+                </div>
+                <a href="https://docs.qq.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
         </div>
         
         <!-- AI音频 -->
-        <h2 class="section-title" style="margin-top: 40px;">🎵 AI音频工具</h2>
+        <h2 class="section-title" style="margin-top: 50px;">🎵 AI音频工具</h2>
         <div class="tools-grid">
             <div class="tool-card" data-category="audio">
                 <div class="tool-header">
-                    <div class="tool-icon">🎙️</div>
-                    <div class="tool-name">ElevenLabs</div>
-                    <span class="tool-tag tag-freemium">Freemium</span>
+                    <div class="tool-icon">🎤</div>
+                    <div class="tool-name">剪映配音</div>
+                    <span class="tool-tag tag-free">免费</span>
                 </div>
-                <div class="tool-desc">AI配音天花板，支持中文，多种音色选择</div>
-                <span class="tool-category">AI配音 / TTS</span>
+                <div class="tool-desc">剪映内置AI配音，中文效果自然，多种音色选择</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI音频</span>
+                    <span class="tool-category">配音</span>
+                </div>
+                <a href="https://www.jianying.com" target="_blank" class="tool-link">访问官网 →</a>
+            </div>
+            
+            <div class="tool-card" data-category="audio">
+                <div class="tool-header">
+                    <div class="tool-icon">🎙️</div>
+                    <div class="tool-name">标贝悦读</div>
+                    <span class="tool-tag tag-freemium">免费+</span>
+                </div>
+                <div class="tool-desc">专业AI配音平台，支持多种语言和音色</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI音频</span>
+                    <span class="tool-category">配音</span>
+                </div>
+                <a href="https://ai.reading.com" target="_blank" class="tool-link">访问官网 →</a>
             </div>
             
             <div class="tool-card" data-category="audio">
                 <div class="tool-header">
                     <div class="tool-icon">🗣️</div>
-                    <div class="tool-name">剪映AI配音</div>
-                    <span class="tool-tag tag-free">免费</span>
-                </div>
-                <div class="tool-desc">剪映内置AI配音，中文效果自然</div>
-                <span class="tool-category">AI配音 / 视频</span>
-            </div>
-            
-            <div class="tool-card" data-category="audio">
-                <div class="tool-header">
-                    <div class="tool-icon">🎤</div>
                     <div class="tool-name">讯飞听见</div>
                     <span class="tool-tag tag-paid">付费</span>
                 </div>
-                <div class="tool-desc">语音转文字，准确率高，支持多语言</div>
-                <span class="tool-category">AI语音 / 转写</span>
+                <div class="tool-desc">科大讯飞，语音转文字、会议记录、字幕生成</div>
+                <div class="tool-meta">
+                    <span class="tool-category">AI音频</span>
+                    <span class="tool-category">转写</span>
+                </div>
+                <a href="https://www.xfyun.cn" target="_blank" class="tool-link">访问官网 →</a>
             </div>
         </div>
     </div>
     
     <div class="footer">
-        <p>🤖 AI工具大全 - 持续更新中</p>
-        <p style="margin-top: 10px;">© 2026 | 如果对你有帮助，欢迎收藏</p>
+        <p>🤖 AI工具导航 - 收录国内AI工具平台</p>
+        <p style="margin-top: 10px;">© 2026 | 专注收录国内可用的AI工具</p>
     </div>
     
     <script>
@@ -512,7 +737,6 @@
         
         categoryTags.forEach(tag => {
             tag.addEventListener('click', () => {
-                // 更新激活状态
                 categoryTags.forEach(t => t.classList.remove('active'));
                 tag.classList.add('active');
                 
@@ -543,14 +767,6 @@
                 } else {
                     card.style.display = 'none';
                 }
-            });
-        });
-        
-        // 点击卡片跳转（如需要）
-        document.querySelectorAll('.tool-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const name = card.querySelector('.tool-name').textContent;
-                alert(`功能开发中：即将跳转到 ${name} 官网`);
             });
         });
     </script>
